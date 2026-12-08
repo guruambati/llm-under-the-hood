@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 8 * * 1"   # weekly, Monday 08:00 UTC
+
+jobs:
+  lab02:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab02_tiny_gpt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (CPU-only PyTorch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r ../requirements.txt
+      - name: Tests
+        run: pytest -rs --cov=tiny_gpt --cov-report=term-missing
+      - name: Smoke training run
+        run: python -m tiny_gpt.train --data sample_data/tiny_sample.txt --preset smoke --out runs/smoke

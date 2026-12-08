@@ -1,0 +1,7 @@
+torch>=2.1
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8.0
+pytest-cov>=5.0
+# Intel Macs only get PyTorch up to 2.2, which needs NumPy 1.x
+numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"
